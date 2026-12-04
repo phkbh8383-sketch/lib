@@ -2,239 +2,271 @@
 <html lang="ko">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width,initial-scale=1">
-  <meta name="description" content="책 제목으로 노원구립도서관 소장 및 대출 가능 여부를 확인합니다.">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="카카오·국립중앙도서관·Google Books에서 책을 찾고 노원구립도서관 소장 및 대출 가능 여부를 확인합니다.">
   <title>노원구립도서관 통합검색</title>
   <style>
-    :root{font-family:system-ui,-apple-system,'Segoe UI','Malgun Gothic',sans-serif;color:#17233b;background:#f3f6fb;--navy:#153f77;--blue:#1769aa;--line:#dce4ee;--muted:#637188;--good:#137a43;--bad:#ad3838;--warn:#865d00}*{box-sizing:border-box}body{margin:0;background:linear-gradient(180deg,#e9f2fb 0,#f4f7fb 310px);min-height:100vh}header{background:linear-gradient(135deg,#123d73,#1769aa);color:#fff;padding:34px max(18px,calc((100% - 1040px)/2));box-shadow:0 4px 18px #123d7330}header h1{margin:0 0 9px;font-size:clamp(1.55rem,4vw,2.25rem)}header p{margin:0;color:#e8f3ff}main{max-width:1040px;margin:26px auto;padding:0 16px 42px}.panel{background:#fff;border:1px solid #e4ebf3;border-radius:17px;padding:clamp(18px,4vw,28px);margin-bottom:20px;box-shadow:0 7px 24px #183c6412}.panel h2{margin:0 0 17px;font-size:1.25rem}.search-row{display:flex;gap:10px;align-items:stretch}input,button{font:inherit;border-radius:10px}input[type=search]{flex:1;min-width:0;border:1px solid #b9c8da;padding:13px 14px;background:#fff;font-size:1.04rem}input[type=search]:focus{outline:3px solid #76b8f044;border-color:#2478be}button,.button-link{border:0;background:var(--blue);color:#fff;padding:12px 17px;font-weight:700;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;border-radius:10px}button:hover,.button-link:hover{background:#0e548f}button:disabled{opacity:.55;cursor:wait}.secondary{background:#eaf2fa;color:#174d80;border:1px solid #c8dbec}.secondary:hover{background:#dcebf8}.muted{color:var(--muted)}.small{font-size:.9rem}.hidden{display:none!important}.notice{background:#f4f8fc;border:1px solid #d6e3ef;border-radius:11px;padding:12px 14px;margin:14px 0}.notice.warn{background:#fff8e8;border-color:#ecd9a7;color:#5e490f}.status-line{min-height:25px;margin:14px 0 4px}.meter{height:7px;background:#e4ebf3;border-radius:999px;overflow:hidden;margin:10px 0 3px}.meter span{display:block;height:100%;width:32%;background:linear-gradient(90deg,#1769aa,#60aee8);border-radius:inherit;animation:move 1.2s ease-in-out infinite alternate}@keyframes move{from{transform:translateX(-80%)}to{transform:translateX(280%)}}.editions{display:grid;grid-template-columns:repeat(auto-fit,minmax(235px,1fr));gap:10px;margin-top:14px}.edition{border:1px solid var(--line);border-radius:12px;padding:12px;display:flex;gap:11px;background:#fbfdff}.edition img{width:48px;height:68px;object-fit:contain;background:#eef2f6;border-radius:4px}.edition strong{display:block}.edition p{margin:4px 0}.summary{display:flex;gap:10px;flex-wrap:wrap;margin:14px 0}.pill{background:#eef5fb;color:#174d80;border-radius:999px;padding:7px 11px;font-size:.9rem;font-weight:700}.library{border-top:1px solid var(--line);padding:18px 0}.library:first-child{border-top:0}.library-head{display:flex;gap:12px;align-items:flex-start;justify-content:space-between}.library h3{margin:0 0 6px;font-size:1.08rem}.library p{margin:5px 0}.state{font-weight:800;white-space:nowrap}.good{color:var(--good)}.bad{color:var(--bad)}.pending{color:var(--muted)}.edition-line{margin:10px 0 0;padding:10px 12px;background:#f6f8fb;border-radius:9px}.edition-line strong{display:block;margin-bottom:4px}.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}.source-note{border-top:1px solid var(--line);margin-top:18px;padding-top:14px}a{color:#145f9d;overflow-wrap:anywhere}@media(max-width:620px){.search-row{flex-direction:column}.search-row button{width:100%}.library-head{display:block}.state{display:block;margin-top:7px}.actions>*{width:100%}}
+    :root{--navy:#15345b;--blue:#1769aa;--blue2:#e9f4ff;--green:#087f5b;--red:#c92a2a;--amber:#9c6500;--ink:#172033;--muted:#64748b;--line:#dce3ec;--paper:#fff;--bg:#f4f7fb;--shadow:0 8px 28px rgba(27,49,78,.09)}
+    *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,"Noto Sans KR","Malgun Gothic",sans-serif;line-height:1.55}button,input,select{font:inherit}button{cursor:pointer}.wrap{width:min(1040px,calc(100% - 32px));margin:auto}
+    header{background:linear-gradient(135deg,#12345a,#1769aa);color:white;padding:42px 0 38px}header h1{margin:0;font-size:clamp(1.65rem,4vw,2.4rem)}header p{margin:8px 0 0;color:#dcecff}
+    main{padding:26px 0 56px}.panel{background:var(--paper);border:1px solid #e5eaf1;border-radius:18px;box-shadow:var(--shadow);padding:clamp(18px,3vw,28px);margin-bottom:20px}.panel h2{margin:0 0 16px;font-size:1.3rem}.search-row{display:flex;gap:10px}.search-row input{flex:1;min-width:0}.search-row input,.search-row select{border:1px solid #b9c6d6;border-radius:11px;padding:13px 14px;background:white}.search-row input:focus,.search-row select:focus{outline:3px solid #b9dcff;border-color:var(--blue)}.search-row select{min-width:116px}.primary{border:0;border-radius:11px;background:var(--blue);color:white;padding:12px 20px;font-weight:700}.primary:hover{background:#0e568f}.primary:disabled{opacity:.55;cursor:not-allowed}.secondary{border:1px solid #aebdcc;border-radius:10px;background:white;color:var(--navy);padding:10px 14px;font-weight:650}.secondary:hover{background:#f4f8fc}.search-tools{margin-top:12px}.barcode-panel{margin-top:12px;padding:14px;border-radius:12px;background:#f5f8fc;border:1px solid var(--line)}.barcode-panel p{margin:0 0 10px}
+    .status{margin:14px 0 0;color:var(--muted)}.status.error{color:var(--red)}.notice{padding:11px 13px;border-radius:10px;background:#fff7e6;color:#7a5100;margin:14px 0}.hidden{display:none!important}
+    .book-list{display:grid;gap:12px;margin-top:16px}.book{display:grid;grid-template-columns:76px 1fr auto;gap:16px;align-items:center;padding:15px;border:1px solid var(--line);border-radius:14px}.cover{width:76px;height:105px;object-fit:contain;border-radius:6px;background:#edf1f5}.cover-placeholder{display:grid;place-items:center;color:#8796a8;font-size:.8rem;text-align:center}.book h3{margin:0 0 6px;font-size:1.03rem}.meta{margin:3px 0;color:var(--muted);font-size:.93rem}.badges{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}.badge{display:inline-flex;align-items:center;border-radius:999px;padding:3px 8px;background:var(--blue2);color:#195d91;font-size:.76rem;font-weight:700}.badge.enriched{background:#e7f7ef;color:#087f5b}.book-action{min-width:98px}
+    .selected{background:#eef6ff;border-radius:12px;padding:13px 15px;margin-bottom:15px}.toolbar{display:flex;justify-content:space-between;gap:12px;align-items:center;flex-wrap:wrap;margin-bottom:12px}.toolbar label{display:flex;gap:8px;align-items:center}.library-list{display:grid;gap:11px}.library{border:1px solid var(--line);border-radius:13px;padding:15px;display:grid;grid-template-columns:1fr auto;gap:12px;align-items:center}.library h3{margin:0 0 4px;font-size:1rem}.availability{font-weight:800;white-space:nowrap}.availability.pending{color:var(--amber)}.availability.yes{color:var(--green)}.availability.no{color:var(--red)}.availability.unknown{color:var(--muted)}
+    .fallback{margin-top:16px;padding-top:16px;border-top:1px solid var(--line)}footer{color:var(--muted);text-align:center;padding:0 0 32px;font-size:.86rem}
+    @media(max-width:680px){.search-row{flex-direction:column}.book{grid-template-columns:62px 1fr}.cover{width:62px;height:88px}.book-action{grid-column:1/-1;width:100%}.library{grid-template-columns:1fr}.availability{white-space:normal}}
   </style>
 </head>
 <body>
-<header>
-  <h1>📚 노원구립도서관 통합검색</h1>
-  <p>도서 이름을 입력하면 여러 판본의 ISBN을 함께 확인해 노원구 소장내역을 찾습니다.</p>
-</header>
-<main>
-  <section class="panel" aria-labelledby="searchTitle">
-    <h2 id="searchTitle">책 제목 검색</h2>
-    <form id="searchForm" class="search-row">
-      <input type="search" id="query" value="마흔에 읽는 니체" placeholder="예: 마흔에 읽는 니체" aria-label="책 제목" autocomplete="off" required>
-      <button id="searchButton" type="submit">노원구 소장검색</button>
-    </form>
-    <div class="notice small">검색 누락을 줄이기 위해 입력한 제목뿐 아니라 띄어쓰기 제거·핵심어 조합도 함께 검색하고, 관련 판본의 ISBN을 자동으로 대조합니다.</div>
-    <div id="progress" class="hidden" aria-hidden="true"><div class="meter"><span></span></div></div>
-    <p id="message" class="status-line muted" role="status" aria-live="polite"></p>
-    <div id="editions" class="editions" aria-label="확인한 판본"></div>
-  </section>
+  <header><div class="wrap"><h1>📚 노원구립도서관 통합검색</h1><p>카카오·국립중앙도서관·Google Books에서 책을 찾고 노원구 도서관 소장 및 대출 상태를 바로 확인합니다.</p></div></header>
+  <main class="wrap">
+    <section class="panel" aria-labelledby="search-title">
+      <h2 id="search-title">1단계. 책 검색 후 판본 선택</h2>
+      <p class="meta">먼저 표지·제목·저자·출판사·ISBN을 비교하세요. <strong>특정 책을 선택하기 전에는 도서관 소장 조회를 시작하지 않습니다.</strong></p>
+      <form id="search-form" class="search-row">
+        <select id="search-type" aria-label="검색 기준">
+          <option value="title">책 제목</option>
+          <option value="author">저자명</option>
+        </select>
+        <input id="query" type="search" maxlength="100" placeholder="예: 마흔에 읽는 니체" aria-label="검색어" required autocomplete="off">
+        <button id="search-button" class="primary" type="submit">검색</button>
+      </form>
+      <div class="search-tools"><button id="barcode-toggle" class="secondary" type="button" aria-expanded="false" aria-controls="barcode-panel">▥ 책 바코드로 검색</button></div>
+      <div id="barcode-panel" class="barcode-panel hidden">
+        <p class="meta">책 뒤표지 바코드에 인쇄된 ISBN 10자리 또는 13자리 숫자를 입력하세요.</p>
+        <form id="barcode-form" class="search-row">
+          <input id="barcode-isbn" type="text" inputmode="numeric" maxlength="20" placeholder="예: 9791192300245" aria-label="바코드 ISBN 숫자" required autocomplete="off">
+          <button id="barcode-search-button" class="primary" type="submit">ISBN 검색</button>
+        </form>
+      </div>
+      <p id="search-status" class="status" role="status" aria-live="polite"></p>
+      <div id="source-notice" class="notice hidden"></div>
+      <div id="book-list" class="book-list"></div>
+    </section>
 
-  <section class="panel hidden" id="resultPanel" aria-labelledby="resultTitle">
-    <h2 id="resultTitle">노원구립도서관 소장내역</h2>
-    <p id="searchedTitle" class="muted"></p>
-    <div id="summary" class="summary"></div>
-    <div id="resultMessage" role="status" aria-live="polite"></div>
-    <div id="libraries"></div>
-    <div class="actions">
-      <a id="officialLink" class="button-link secondary" href="https://www.nowonlib.kr/TotalSearch" target="_blank" rel="noopener noreferrer">노원구립도서관 공식 검색에서 재확인</a>
-      <button id="retryButton" class="secondary hidden" type="button">다른 검색어로 다시 찾기</button>
-    </div>
-    <p class="source-note muted small">소장·대출 상태는 도서관 정보나루 연계자료 기준이며 실제 상태와 시차가 있을 수 있습니다. 결과가 없거나 방문 직전에는 노원구립도서관 공식 통합자료검색에서 다시 확인하세요. 공식 검색 버튼을 누르면 현재 제목이 클립보드에 복사됩니다.</p>
-  </section>
-</main>
-<script>
-'use strict';
-const API='https://lib-book-api.roseday2.workers.dev';
-const OFFICIAL='https://www.nowonlib.kr/TotalSearch';
-const MAX_EDITIONS=8;
-const MAX_LIBRARY_PAGES=35;
-const NOWON_NAMES=['노원중앙도서관','노원어린이도서관','월계도서관','상계도서관','불암도서관','화랑도서관','마들이음도서관','하계어린이도서관','월계어린이도서관'];
-const KNOWN_BOOKS=[{key:'마흔에읽는니체',title:'마흔에 읽는 니체',authors:['장재형'],publisher:'유노북스',year:'2022',isbn13:'9791192300245',thumbnail:'',source:'보완 ISBN'}];
-const $=selector=>document.querySelector(selector);
-let runId=0;
+    <section id="holding-panel" class="panel hidden" aria-labelledby="holding-title">
+      <h2 id="holding-title">2단계. 선택한 책의 노원구 소장·대출 조회</h2>
+      <div id="selected-book" class="selected"></div>
+      <div class="toolbar">
+        <p id="holding-status" class="status" role="status" aria-live="polite"></p>
+        <label><input id="available-only" type="checkbox"> 대출 가능한 도서관만</label>
+      </div>
+      <div id="library-list" class="library-list"></div>
+      <div class="fallback">
+        <p class="meta">연계 데이터가 없거나 실제 상태를 다시 확인하려면 노원구립도서관 공식 통합자료검색을 이용하세요.</p>
+        <button id="official-search" class="secondary" type="button">공식 검색에서 다시 확인</button>
+      </div>
+    </section>
+  </main>
+  <footer class="wrap">대출 상태는 도서관 시스템 반영 시점에 따라 실제와 다를 수 있습니다.</footer>
 
-async function api(path){
-  const response=await fetch(API+path,{headers:{Accept:'application/json'}});
-  let data;
-  try{data=await response.json()}catch{throw Error('검색 서버 응답을 읽을 수 없습니다.');}
-  if(!response.ok)throw Error(data.error||'검색 서버에서 오류가 발생했습니다.');
-  return data;
-}
-function compact(value){return String(value||'').normalize('NFKC').toLowerCase().replace(/[^0-9a-z가-힣]/g,'');}
-function tokens(value){return String(value||'').normalize('NFKC').toLowerCase().replace(/[()\[\]{}:;,.!?/\\|_+=~`'"“”‘’·-]/g,' ').split(/\s+/).filter(x=>x.length>1);}
-function queryVariants(query){
-  const words=tokens(query);
-  const keywords=words.map(word=>word.length>2?word.replace(/(으로|에서|에게|까지|부터|처럼|보다|은|는|이|가|을|를|에|의|와|과|로)$/,''):word).filter(Boolean);
-  const list=[query,query.replace(/\s+/g,''),words.join(' '),keywords.join(' ')];
-  if(keywords.length>2)list.push([keywords[0],keywords.at(-1)].join(' '),keywords.slice(-2).join(' '));
-  if(keywords.length)list.push(keywords.at(-1));
-  return [...new Set(list.map(x=>x.trim()).filter(Boolean))].slice(0,5);
-}
-function titleScore(book,query){
-  const q=compact(query),t=compact(book.title);
-  if(!q||!t)return 0;
-  if(t===q)return 100;
-  if(t.startsWith(q)||q.startsWith(t))return 90;
-  if(t.includes(q)||q.includes(t))return 82;
-  const qTokens=tokens(query),tTokens=tokens(book.title);
-  const hit=qTokens.filter(x=>tTokens.some(y=>y.includes(x)||x.includes(y))).length;
-  return qTokens.length?Math.round(hit/qTokens.length*70):0;
-}
-function normalizeBook(book){
-  const raw=String(book.isbn13||book.isbn||'');
-  const isbn13=(raw.match(/97[89]\d{10}/)||[])[0]||'';
-  return {title:book.title||'제목 정보 없음',authors:Array.isArray(book.authors)?book.authors:book.author?[book.author]:[],publisher:book.publisher||'',year:book.year||String(book.datetime||'').slice(0,4),isbn13,thumbnail:book.thumbnail||'',source:book.source||'도서 검색'};
-}
-function relatedBooks(all,query){
-  const dedup=new Map();
-  for(const raw of all){
-    const book=normalizeBook(raw),score=titleScore(book,query);
-    if(!book.isbn13||score<38)continue;
-    const previous=dedup.get(book.isbn13);
-    if(!previous||score>previous.score)dedup.set(book.isbn13,{...book,score});
-  }
-  for(const seed of KNOWN_BOOKS){
-    if(compact(query).includes(seed.key)||seed.key.includes(compact(query))){
-      const existing=dedup.get(seed.isbn13);
-      if(!existing)dedup.set(seed.isbn13,{...seed,score:100});
+  <script>
+    'use strict';
+    const API_BASE = 'https://lib-book-api.roseday2.workers.dev';
+    const OFFICIAL_SEARCH_URL = 'https://www.nowonlib.kr/TotalSearch';
+    const $ = (selector) => document.querySelector(selector);
+    const state = { query: '', queryType: 'title', selectedBook: null, libraries: [] };
+
+    $('#search-form').addEventListener('submit', handleSearch);
+    $('#barcode-form').addEventListener('submit', handleBarcodeSearch);
+    $('#barcode-toggle').addEventListener('click', toggleBarcodePanel);
+    $('#search-type').addEventListener('change', updateSearchPlaceholder);
+    $('#available-only').addEventListener('change', renderLibraries);
+    $('#official-search').addEventListener('click', openOfficialSearch);
+
+    async function handleSearch(event) {
+      event.preventDefault();
+      const query = $('#query').value.trim();
+      if (!query) return;
+      await runSearch(query, $('#search-type').value);
     }
-  }
-  return [...dedup.values()].sort((a,b)=>b.score-a.score||a.title.length-b.title.length).slice(0,MAX_EDITIONS);
-}
-function isNowon(lib){
-  const text=[lib.district,lib.address,lib.name,lib.homepage].filter(Boolean).join(' ');
-  return /노원구|nowonlib\.kr/i.test(text)||NOWON_NAMES.some(name=>String(lib.name||'').includes(name));
-}
-function normalizeLibrary(lib,book){
-  return {code:String(lib.code||lib.libCode||''),name:lib.name||lib.libName||'도서관',address:lib.address||lib.addressName||'',district:lib.district||'',homepage:lib.homepage||lib.url||'',book,availability:null};
-}
-function loanValue(data){
-  const value=data?.loanAvailable??data?.loan_available??data?.loanYn??data?.loanYN;
-  if(value===true||value===1||String(value).toUpperCase()==='Y'||String(value).toLowerCase()==='true')return true;
-  if(value===false||value===0||String(value).toUpperCase()==='N'||String(value).toLowerCase()==='false')return false;
-  return null;
-}
-function el(tag,text,className){const node=document.createElement(tag);if(text!==undefined)node.textContent=text;if(className)node.className=className;return node;}
-function setBusy(on){$('#searchButton').disabled=on;$('#progress').classList.toggle('hidden',!on);$('#progress').setAttribute('aria-hidden',String(!on));}
-function renderEditions(books){
-  const container=$('#editions');container.replaceChildren();
-  for(const book of books){
-    const card=el('article',undefined,'edition'),img=document.createElement('img'),info=el('div');
-    img.alt='';if(book.thumbnail)img.src=book.thumbnail;
-    info.append(el('strong',book.title),el('p',[book.authors.join(', '),book.publisher,book.year].filter(Boolean).join(' · '),'muted small'),el('p','ISBN '+book.isbn13,'muted small'));
-    card.append(img,info);container.append(card);
-  }
-}
-async function searchBookCandidates(query,id){
-  const variants=queryVariants(query);
-  const results=await Promise.allSettled(variants.map(q=>api('/api/books?q='+encodeURIComponent(q))));
-  if(id!==runId)return [];
-  const books=[];let failures=0;
-  for(const result of results){if(result.status==='fulfilled')books.push(...(result.value.books||[]));else failures++;}
-  const candidates=relatedBooks(books,query);
-  if(!candidates.length&&failures===results.length)throw Error('도서 검색 서버에 연결하지 못했습니다. 잠시 후 다시 시도해 주세요.');
-  return candidates;
-}
-async function findNowonHoldings(book,id,onPage){
-  const found=[];const seen=new Set();
-  for(let page=1;page<=MAX_LIBRARY_PAGES;page++){
-    const data=await api('/api/libraries?isbn='+encodeURIComponent(book.isbn13)+'&page='+page);
-    if(id!==runId)return [];
-    const libraries=Array.isArray(data.libraries)?data.libraries:[];
-    for(const raw of libraries){
-      const lib=normalizeLibrary(raw,book),key=(lib.code||lib.name)+'|'+book.isbn13;
-      if(isNowon(lib)&&!seen.has(key)){seen.add(key);found.push(lib);}
+
+    async function handleBarcodeSearch(event) {
+      event.preventDefault();
+      const isbn = $('#barcode-isbn').value.trim();
+      if (!isbn) return;
+      await runSearch(isbn, 'isbn');
     }
-    onPage();
-    const more=data.has_more??data.hasMore??false;
-    if(!more||!libraries.length)break;
-  }
-  return found;
-}
-async function mapLimit(items,limit,worker){
-  let cursor=0;const output=[];
-  const runners=Array.from({length:Math.min(limit,items.length)},async()=>{
-    while(cursor<items.length){const index=cursor++;output[index]=await worker(items[index],index);}
-  });
-  await Promise.all(runners);return output;
-}
-async function addAvailability(records,id){
-  await mapLimit(records,5,async record=>{
-    if(!record.code){record.availability={loanAvailable:null};return;}
-    try{
-      const data=await api('/api/availability?isbn='+encodeURIComponent(record.book.isbn13)+'&libCode='+encodeURIComponent(record.code));
-      if(id!==runId)return;
-      record.availability={loanAvailable:loanValue(data)};
-    }catch(error){record.availability={loanAvailable:null,error:error.message};}
-    if(id===runId)renderLibraries(records);
-  });
-}
-function grouped(records){
-  const groups=new Map();
-  for(const record of records){
-    const key=record.code||record.name+'|'+record.address;
-    if(!groups.has(key))groups.set(key,{...record,editions:[]});
-    groups.get(key).editions.push(record);
-  }
-  return [...groups.values()].sort((a,b)=>{
-    const aa=a.editions.some(x=>x.availability?.loanAvailable===true),bb=b.editions.some(x=>x.availability?.loanAvailable===true);
-    return Number(bb)-Number(aa)||a.name.localeCompare(b.name,'ko');
-  });
-}
-function renderLibraries(records){
-  const container=$('#libraries');container.replaceChildren();
-  for(const library of grouped(records)){
-    const available=library.editions.some(x=>x.availability?.loanAvailable===true);
-    const pending=library.editions.some(x=>x.availability===null);
-    const article=el('article',undefined,'library'),head=el('div',undefined,'library-head'),info=el('div'),state=el('span',pending?'⏳ 확인 중':available?'🟢 대출 가능':'🔴 대출 불가','state '+(pending?'pending':available?'good':'bad'));
-    info.append(el('h3',library.name),el('p',library.address||'주소 정보 없음','muted'));
-    head.append(info,state);article.append(head);
-    for(const edition of library.editions){
-      const value=edition.availability?.loanAvailable;
-      const line=el('div',undefined,'edition-line');
-      line.append(el('strong',edition.book.title),el('span','ISBN '+edition.book.isbn13+' · '+(edition.availability===null?'대출 상태 확인 중':value===true?'대출 가능':value===false?'대출 불가':'대출 상태 확인 불가'),'small '+(value===true?'good':value===false?'bad':'muted')));
-      article.append(line);
+
+    async function runSearch(query, type) {
+      state.query = query;
+      state.queryType = type;
+      state.selectedBook = null;
+      state.libraries = [];
+      $('#holding-panel').classList.add('hidden');
+      $('#book-list').replaceChildren();
+      $('#source-notice').classList.add('hidden');
+      setBusy(true);
+      const labels = { title: '책 제목', author: '저자명', isbn: 'ISBN' };
+      setStatus('#search-status', `${labels[type]}으로 카카오·국립중앙도서관·Google Books에서 검색 중입니다…`);
+      try {
+        const data = await fetchApi(`/api/books?type=${encodeURIComponent(type)}&q=${encodeURIComponent(query)}`);
+        renderSourceNotice(data.source_status || {});
+        renderBooks(data.books || []);
+        setStatus('#search-status', data.books?.length ? `${data.books.length}개의 중복 정리된 결과입니다.` : '검색 결과가 없습니다.');
+      } catch (error) {
+        setStatus('#search-status', error.message, true);
+      } finally {
+        setBusy(false);
+      }
     }
-    if(library.homepage&&/^https?:\/\//i.test(library.homepage)){
-      const p=el('p'),a=el('a','도서관 홈페이지');a.href=library.homepage;a.target='_blank';a.rel='noopener noreferrer';p.append(a);article.append(p);
+
+    function toggleBarcodePanel() {
+      const panel = $('#barcode-panel');
+      const willOpen = panel.classList.contains('hidden');
+      panel.classList.toggle('hidden', !willOpen);
+      $('#barcode-toggle').setAttribute('aria-expanded', String(willOpen));
+      if (willOpen) $('#barcode-isbn').focus();
     }
-    container.append(article);
-  }
-}
-function showSummary(records,books){
-  const groups=grouped(records),available=groups.filter(g=>g.editions.some(x=>x.availability?.loanAvailable===true)).length;
-  const summary=$('#summary');summary.replaceChildren(el('span',`확인 판본 ${books.length}종`,'pill'),el('span',`소장 도서관 ${groups.length}곳`,'pill'),el('span',`대출 가능 ${available}곳`,'pill'));
-}
-async function runSearch(query){
-  const id=++runId;setBusy(true);$('#editions').replaceChildren();$('#libraries').replaceChildren();$('#resultPanel').classList.add('hidden');$('#message').textContent='제목과 관련 판본을 찾고 있습니다...';
-  try{
-    const books=await searchBookCandidates(query,id);if(id!==runId)return;
-    if(!books.length){
-      $('#message').textContent='일치하는 ISBN 판본을 찾지 못했습니다. 제목을 짧게 입력하거나 공식 검색에서 확인해 주세요.';
-      showEmptyResult(query,'도서 검색 결과에서 ISBN을 확인하지 못했습니다.');return;
+
+    function updateSearchPlaceholder() {
+      const authorMode = $('#search-type').value === 'author';
+      $('#query').placeholder = authorMode ? '예: 한강 또는 Matt Haig' : '예: 마흔에 읽는 니체';
     }
-    renderEditions(books);$('#message').textContent=`관련 판본 ${books.length}종을 찾았습니다. 노원구 소장자료를 대조하고 있습니다...`;
-    $('#resultPanel').classList.remove('hidden');$('#searchedTitle').textContent=`검색어: ${query}`;$('#resultMessage').textContent='도서관 자료를 확인하고 있습니다...';
-    let pages=0;
-    const parts=await mapLimit(books,2,book=>findNowonHoldings(book,id,()=>{pages++;if(id===runId)$('#resultMessage').textContent=`노원구 소장자료를 확인 중입니다. 조회 페이지 ${pages}개 완료...`;}));
-    if(id!==runId)return;
-    const records=parts.flat();
-    if(!records.length){
-      showSummary([],books);$('#libraries').replaceChildren();$('#resultMessage').innerHTML='<div class="notice warn"><strong>연계자료에서 노원구 소장 도서관을 찾지 못했습니다.</strong><br>노원구립도서관 자체 목록과 정보나루 연계자료가 다를 수 있습니다. 아래 공식 검색 버튼을 눌러 현재 제목을 붙여넣어 다시 확인하세요.</div>';
-    }else{
-      renderLibraries(records);showSummary(records,books);$('#resultMessage').textContent=`노원구 소장 도서관 ${grouped(records).length}곳을 찾았습니다. 대출 상태를 자동 확인 중입니다...`;
-      await addAvailability(records,id);if(id!==runId)return;
-      renderLibraries(records);showSummary(records,books);$('#resultMessage').textContent='소장내역과 대출 상태 확인을 마쳤습니다.';
+
+    function renderSourceNotice(sourceStatus) {
+      const sourceNames = { kakao: '카카오', national_library: '국립중앙도서관', google_books: 'Google Books' };
+      const failed = Object.entries(sourceStatus).filter(([, value]) => value && !value.ok).map(([key]) => sourceNames[key] || key);
+      const notice = $('#source-notice');
+      if (!failed.length) return notice.classList.add('hidden');
+      notice.textContent = `${failed.join(', ')} 검색이 일시적으로 실패하여 사용 가능한 자료만 표시했습니다.`;
+      notice.classList.remove('hidden');
     }
-    $('#message').textContent=`관련 판본 ${books.length}종의 노원구 소장자료 확인을 마쳤습니다.`;
-  }catch(error){if(id!==runId)return;$('#message').textContent='조회 실패: '+error.message;showEmptyResult(query,'자동 조회를 완료하지 못했습니다.');}
-  finally{if(id===runId)setBusy(false);}
-}
-function showEmptyResult(query,message){
-  $('#resultPanel').classList.remove('hidden');$('#searchedTitle').textContent=`검색어: ${query}`;$('#summary').replaceChildren();$('#libraries').replaceChildren();$('#resultMessage').innerHTML='<div class="notice warn">'+message+' 아래 공식 검색에서 다시 확인해 주세요.</div>';
-}
-$('#searchForm').addEventListener('submit',event=>{event.preventDefault();const query=$('#query').value.trim();if(query)runSearch(query);});
-$('#retryButton').addEventListener('click',()=>{$('#query').focus();window.scrollTo({top:0,behavior:'smooth'});});
-$('#officialLink').href=OFFICIAL;
-$('#officialLink').addEventListener('click',()=>{const title=$('#query').value.trim();if(title&&navigator.clipboard?.writeText)navigator.clipboard.writeText(title).catch(()=>{});});
-</script>
+
+    function renderBooks(books) {
+      const list = $('#book-list');
+      list.replaceChildren();
+      for (const book of books) {
+        const article = el('article', 'book');
+        const cover = book.thumbnail ? el('img', 'cover') : el('div', 'cover cover-placeholder', '표지 없음');
+        if (book.thumbnail) { cover.src = book.thumbnail; cover.alt = `${book.title} 표지`; cover.loading = 'lazy'; }
+        const info = el('div');
+        info.append(el('h3', '', book.title));
+        const meta = [joinAuthors(book.authors), book.publisher, formatYear(book.datetime)].filter(Boolean).join(' · ');
+        if (meta) info.append(el('p', 'meta', meta));
+        info.append(el('p', 'meta', book.isbn13 ? `ISBN ${book.isbn13}` : 'ISBN 정보 없음'));
+        const badges = el('div', 'badges');
+        const sourceNames = { kakao: '카카오', national_library: '국립중앙도서관', google_books: 'Google Books' };
+        for (const source of book.sources || []) badges.append(el('span', 'badge', sourceNames[source] || source));
+        if (book.isbn_enriched) badges.append(el('span', 'badge enriched', 'ISBN 보완됨'));
+        info.append(badges);
+        const button = el('button', 'primary book-action', book.isbn13 ? '이 책 선택' : 'ISBN 없음');
+        button.type = 'button';
+        button.disabled = !book.isbn13;
+        if (book.isbn13) button.addEventListener('click', () => selectBook(book));
+        article.append(cover, info, button);
+        list.append(article);
+      }
+    }
+
+    async function selectBook(book) {
+      state.selectedBook = book;
+      state.libraries = [];
+      $('#available-only').checked = false;
+      $('#holding-panel').classList.remove('hidden');
+      $('#selected-book').textContent = `${book.title} · ISBN ${book.isbn13}`;
+      $('#library-list').replaceChildren();
+      setStatus('#holding-status', '노원구 소장 도서관을 찾는 중입니다…');
+      $('#holding-panel').scrollIntoView({ behavior: 'smooth', block: 'start' });
+      try {
+        const libraries = await loadAllLibraries(book.isbn13);
+        state.libraries = libraries.map((library) => ({ ...library, availability: 'pending', status: '확인 중…' }));
+        renderLibraries();
+        if (!libraries.length) {
+          setStatus('#holding-status', '연계된 노원구 도서관 소장 내역이 없습니다. 공식 검색에서도 확인해 주세요.');
+          return;
+        }
+        setStatus('#holding-status', `${libraries.length}개 도서관의 대출 상태를 자동 확인 중입니다…`);
+        await mapWithConcurrency(state.libraries, 4, async (library) => {
+          try {
+            const result = await fetchApi(`/api/availability?isbn=${encodeURIComponent(book.isbn13)}&libCode=${encodeURIComponent(library.libCode)}`);
+            library.availability = result.available ? 'yes' : result.has_book ? 'no' : 'unknown';
+            library.status = result.status || (result.available ? '대출 가능' : '대출 불가');
+          } catch {
+            library.availability = 'unknown';
+            library.status = '상태 확인 불가';
+          }
+          renderLibraries();
+        });
+        const availableCount = state.libraries.filter((library) => library.availability === 'yes').length;
+        setStatus('#holding-status', `${libraries.length}개 도서관 중 ${availableCount}곳에서 대출 가능합니다.`);
+      } catch (error) {
+        setStatus('#holding-status', error.message, true);
+      }
+    }
+
+    async function loadAllLibraries(isbn) {
+      const all = [];
+      for (let page = 1; page <= 5; page += 1) {
+        const data = await fetchApi(`/api/libraries?isbn=${encodeURIComponent(isbn)}&page=${page}`);
+        all.push(...(data.libraries || []));
+        if (!data.has_more) break;
+      }
+      const unique = new Map();
+      for (const library of all) unique.set(library.libCode || `${library.name}|${library.address}`, library);
+      return [...unique.values()];
+    }
+
+    function renderLibraries() {
+      const list = $('#library-list');
+      list.replaceChildren();
+      const onlyAvailable = $('#available-only').checked;
+      const visible = state.libraries.filter((library) => !onlyAvailable || library.availability === 'yes');
+      if (onlyAvailable && !visible.length && state.libraries.length) {
+        list.append(el('p', 'status', '현재 대출 가능으로 확인된 도서관이 없습니다.'));
+        return;
+      }
+      for (const library of visible) {
+        const article = el('article', 'library');
+        const info = el('div');
+        info.append(el('h3', '', library.name));
+        if (library.address) info.append(el('p', 'meta', library.address));
+        if (library.tel) info.append(el('p', 'meta', library.tel));
+        const availability = el('div', `availability ${library.availability || 'unknown'}`, availabilityLabel(library));
+        article.append(info, availability);
+        list.append(article);
+      }
+    }
+
+    async function openOfficialSearch() {
+      const title = state.selectedBook?.title || state.query || $('#query').value.trim();
+      try { if (title) await navigator.clipboard.writeText(title); } catch {}
+      window.open(OFFICIAL_SEARCH_URL, '_blank', 'noopener,noreferrer');
+    }
+
+    async function fetchApi(path) {
+      const response = await fetch(`${API_BASE}${path}`, { headers: { Accept: 'application/json' } });
+      let data;
+      try { data = await response.json(); } catch { throw new Error('서버 응답을 읽을 수 없습니다.'); }
+      if (!response.ok) throw new Error(data.error || '요청 처리에 실패했습니다.');
+      return data;
+    }
+
+    async function mapWithConcurrency(items, limit, worker) {
+      let next = 0;
+      const runners = Array.from({ length: Math.min(limit, items.length) }, async () => {
+        while (next < items.length) { const index = next++; await worker(items[index], index); }
+      });
+      await Promise.all(runners);
+    }
+
+    function availabilityLabel(library) {
+      if (library.availability === 'pending') return '⏳ 확인 중…';
+      if (library.availability === 'yes') return '🟢 대출 가능';
+      if (library.availability === 'no') return '🔴 대출 불가';
+      return `⚪ ${library.status || '확인 불가'}`;
+    }
+
+    function setBusy(busy) {
+      $('#search-button').disabled = busy;
+      $('#barcode-search-button').disabled = busy;
+      $('#search-button').textContent = busy ? '검색 중…' : '검색';
+      $('#barcode-search-button').textContent = busy ? '검색 중…' : 'ISBN 검색';
+    }
+    function setStatus(selector, message, error = false) { const node = $(selector); node.textContent = message; node.classList.toggle('error', error); }
+    function joinAuthors(authors) { return Array.isArray(authors) ? authors.filter(Boolean).join(', ') : (authors || ''); }
+    function formatYear(value) { const match = String(value || '').match(/\d{4}/); return match ? match[0] : ''; }
+    function el(tag, className = '', text = '') { const node = document.createElement(tag); if (className) node.className = className; if (text) node.textContent = text; return node; }
+  </script>
 </body>
 </html>
